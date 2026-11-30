@@ -1,4 +1,5 @@
 from django.contrib.syndication.views import Feed
+from django.core.validators import validate_slug
 from django.utils.feedgenerator import Atom1Feed, Rss201rev2Feed
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.pagination import LimitOffsetPagination
@@ -31,7 +32,11 @@ class ArticlesView(ListAPIView):
 
         medium__slug = self.request.query_params.get("medium__slug")
         if medium__slug:
-            return qs.filter(medium__slug=medium__slug)
+            try:
+                validate_slug(medium__slug)
+                return qs.filter(medium__slug=medium__slug)
+            except:
+                return qs.none()
 
         return qs
 
