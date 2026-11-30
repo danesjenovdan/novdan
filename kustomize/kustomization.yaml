@@ -13,7 +13,7 @@ resources:
 images:
   - name: novdan-frontend
     newName: rg.fr-par.scw.cloud/djnd/novdan-frontend
-    newTag: '32f44ea441982cff9cb3b9164be029d1f04bb40f'
+    newTag: '30ae98fe257599895ae053297dac433730adea41'
   - name: novdan-api
     newName: rg.fr-par.scw.cloud/djnd/novdan-api
-    newTag: '32f44ea441982cff9cb3b9164be029d1f04bb40f'
+    newTag: '30ae98fe257599895ae053297dac433730adea41'
